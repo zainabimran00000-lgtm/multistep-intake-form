@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Intake — Multi-Step Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+  <!-- Rail -->
+  <aside class="rail">
+    <div>
+      <div class="rail-eyebrow">Project Intake</div>
+      <h1 class="rail-title">Tell us about<br>your project</h1>
+    </div>
+
+    <ul class="steps" id="stepsRail">
+      <div class="fill" id="railFill"></div>
+      <li class="step-item active" data-step="1">
+        <span class="dot"><span>1</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="step-label"><span class="name">Contact</span><br><span class="hint">Who we're speaking with</span></span>
+      </li>
+      <li class="step-item" data-step="2">
+        <span class="dot"><span>2</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="step-label"><span class="name">Project</span><br><span class="hint">Scope &amp; goals</span></span>
+      </li>
+      <li class="step-item" data-step="3">
+        <span class="dot"><span>3</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="step-label"><span class="name">Budget</span><br><span class="hint">Range &amp; timeline</span></span>
+      </li>
+      <li class="step-item" data-step="4">
+        <span class="dot"><span>4</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="step-label"><span class="name">Review</span><br><span class="hint">Confirm &amp; send</span></span>
+      </li>
+    </ul>
+
+    <div class="rail-foot">
+      <span id="stepCounter">STEP 01 / 04</span>
+      <span id="autosaveState">● Saved</span>
+    </div>
+  </aside>
+
+  <!-- Panel -->
+  <main class="panel">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <form id="intakeForm" class="steps-viewport" novalidate>
+
+      <!-- Step 1 -->
+      <section class="step-panel active" data-step="1">
+        <h2>Let's start with you</h2>
+        <p class="sub">We'll use these details to follow up on your brief.</p>
+
+        <div class="row">
+          <div class="field" data-field="fullName">
+            <label>Full name<span class="req">*</span></label>
+            <input type="text" name="fullName" placeholder="Jordan Ahmed" autocomplete="name">
+            <div class="error-msg">⚠ Please enter your full name.</div>
+          </div>
+          <div class="field" data-field="email">
+            <label>Email<span class="req">*</span></label>
+            <input type="email" name="email" placeholder="jordan@company.com" autocomplete="email">
+            <div class="error-msg">⚠ Enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-field="company">
+            <label>Company</label>
+            <input type="text" name="company" placeholder="Acme Inc." autocomplete="organization">
+          </div>
+          <div class="field" data-field="phone">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="+92 300 1234567" autocomplete="tel">
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step-panel" data-step="2">
+        <h2>What are we building?</h2>
+        <p class="sub">A short description helps us route your brief correctly.</p>
+
+        <div class="field" data-field="projectType">
+          <label>Project type<span class="req">*</span></label>
+          <div class="chip-group" id="projectTypeChips">
+            <div class="chip" data-value="Website">Website</div>
+            <div class="chip" data-value="Mobile App">Mobile App</div>
+            <div class="chip" data-value="Branding">Branding</div>
+            <div class="chip" data-value="Automation">Automation</div>
+            <div class="chip" data-value="Other">Other</div>
+          </div>
+          <input type="hidden" name="projectType">
+          <div class="error-msg">⚠ Select one project type.</div>
+        </div>
+
+        <div class="field" data-field="description">
+          <label>Project description<span class="req">*</span></label>
+          <textarea name="description" placeholder="Briefly describe what you're trying to build and the problem it solves..."></textarea>
+          <div class="error-msg">⚠ Give us at least a short description (10+ characters).</div>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step-panel" data-step="3">
+        <h2>Budget &amp; timeline</h2>
+        <p class="sub">Rough numbers are fine — this just sets expectations.</p>
+
+        <div class="row">
+          <div class="field" data-field="budget">
+            <label>Estimated budget<span class="req">*</span></label>
+            <select name="budget">
+              <option value="">Select a range</option>
+              <option value="$1k–5k">$1k – $5k</option>
+              <option value="$5k–15k">$5k – $15k</option>
+              <option value="$15k–50k">$15k – $50k</option>
+              <option value="$50k+">$50k+</option>
+            </select>
+            <div class="error-msg">⚠ Select a budget range.</div>
+          </div>
+          <div class="field" data-field="startDate">
+            <label>Preferred start date<span class="req">*</span></label>
+            <input type="date" name="startDate">
+            <div class="error-msg">⚠ Choose a preferred start date.</div>
+          </div>
+        </div>
+
+        <div class="field" data-field="notes">
+          <label>Anything else we should know?</label>
+          <textarea name="notes" placeholder="Optional — deadlines, references, constraints..."></textarea>
+        </div>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step-panel" data-step="4">
+        <h2>Review your brief</h2>
+        <p class="sub">Double-check the details below before sending.</p>
+
+        <div class="summary-card" id="summaryCard">
+          <div class="summary-row"><div class="k">Name</div><div class="v" data-sum="fullName"></div></div>
+          <div class="summary-row"><div class="k">Email</div><div class="v" data-sum="email"></div></div>
+          <div class="summary-row"><div class="k">Company</div><div class="v" data-sum="company"></div></div>
+          <div class="summary-row"><div class="k">Phone</div><div class="v" data-sum="phone"></div></div>
+          <div class="summary-row"><div class="k">Project type</div><div class="v" data-sum="projectType"></div></div>
+          <div class="summary-row"><div class="k">Description</div><div class="v" data-sum="description"></div></div>
+          <div class="summary-row"><div class="k">Budget</div><div class="v" data-sum="budget"></div></div>
+          <div class="summary-row"><div class="k">Start date</div><div class="v" data-sum="startDate"></div></div>
+          <div class="summary-row"><div class="k">Notes</div><div class="v" data-sum="notes"></div></div>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consentCheck">
+          I confirm the details above are accurate and agree to be contacted about this project.
+        </label>
+        <div class="error-msg" id="consentError" style="margin-top:4px;">⚠ Please confirm before submitting.</div>
+      </section>
+
+    </form>
+
+    <!-- Success view -->
+    <div class="success-view" id="successView">
+      <div class="success-icon">
+        <svg width="24" height="24" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="#12766F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Brief sent</h2>
+      <p>Thanks — your project brief has been submitted. We typically reply within one business day. A copy of your answers has been cleared from autosave.</p>
+    </div>
+
+    <div class="actions" id="actionBar">
+      <button type="button" class="btn btn-ghost" id="prevBtn" disabled>Back</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
